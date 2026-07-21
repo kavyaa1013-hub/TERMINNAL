@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coke or Diet Coke?</title>
+<style>
+  :root {
+    --coke-red: #e30613;
+    --coke-red-dark: #a3040d;
+    --diet-silver: #c9ccd1;
+    --diet-silver-dark: #6f7378;
+    --diet-black: #101114;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1c1c1e 0%, #050506 70%);
+    color: #fff;
+    padding: 24px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+
+  p.subtitle {
+    color: #9a9a9e;
+    margin-bottom: 40px;
+    font-size: 1rem;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 560px) {
+    .options { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    position: relative;
+    border-radius: 18px;
+    padding: 32px 20px 28px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    background: #16171a;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+  }
+
+  .card.selected {
+    border-color: var(--selected-color, #fff);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.06), 0 18px 40px rgba(0,0,0,0.55);
+  }
+
+  .can {
+    width: 78px;
+    height: 150px;
+    margin: 0 auto 20px;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: inset -8px 0 14px rgba(0,0,0,0.35), 0 10px 24px rgba(0,0,0,0.5);
+  }
+
+  .can::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 14px;
+    border-radius: 14px 14px 0 0;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .can::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 14px;
+    border-radius: 0 0 14px 14px;
+    background: rgba(0,0,0,0.25);
+  }
+
+  .can-coke {
+    background: linear-gradient(135deg, var(--coke-red) 0%, var(--coke-red-dark) 100%);
+  }
+
+  .can-diet {
+    background: linear-gradient(135deg, #3a3b3f 0%, var(--diet-black) 100%);
+    border: 1px solid var(--diet-silver-dark);
+  }
+
+  .can-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .can-coke .can-label {
+    color: #fff;
+    font-size: 1.05rem;
+  }
+
+  .can-diet .can-label {
+    color: var(--diet-silver);
+    font-size: 0.72rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+  }
+
+  .card p.desc {
+    color: #8f8f94;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .check {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--selected-color, #fff);
+    color: #000;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .card.selected .check {
+    display: flex;
+  }
+
+  .result {
+    margin-top: 40px;
+    min-height: 32px;
+    font-size: 1.05rem;
+    color: #e8e8ea;
+    transition: opacity 0.3s ease;
+  }
+
+  .result strong {
+    color: var(--selected-color, #fff);
+  }
+
+  .result.empty {
+    opacity: 0.35;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Coke or Diet Coke?</h1>
+    <p class="subtitle">Pick your side.</p>
+
+    <div class="options">
+      <div class="card" id="card-coke" style="--selected-color: var(--coke-red);" onclick="select('coke')">
+        <span class="check">&#10003;</span>
+        <div class="can can-coke">
+          <div class="can-label">Coca<br>Cola</div>
+        </div>
+        <h2>Coke</h2>
+        <p class="desc">Classic. Original. Full sugar.</p>
+      </div>
+
+      <div class="card" id="card-diet" style="--selected-color: var(--diet-silver);" onclick="select('diet')">
+        <span class="check">&#10003;</span>
+        <div class="can can-diet">
+          <div class="can-label">DIET<br>COKE</div>
+        </div>
+        <h2>Diet Coke</h2>
+        <p class="desc">Zero sugar. Same crisp taste.</p>
+      </div>
+    </div>
+
+    <div class="result empty" id="result">Choose one above.</div>
+  </div>
+
+  <script>
+    const choices = {
+      coke: { label: "Coke", color: "var(--coke-red)" },
+      diet: { label: "Diet Coke", color: "var(--diet-silver)" }
+    };
+
+    function select(choice) {
+      document.getElementById('card-coke').classList.toggle('selected', choice === 'coke');
+      document.getElementById('card-diet').classList.toggle('selected', choice === 'diet');
+
+      const result = document.getElementById('result');
+      result.classList.remove('empty');
+      result.innerHTML = 'You picked <strong>' + choices[choice].label + '</strong>.';
+    }
+  </script>
+</body>
+</html>
